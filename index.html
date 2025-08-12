@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dado Epico</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #0a0e2a, #1a2a6c, #2a4b8d);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ffcc00;
+            text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff4444, 0 0 30px #ffcc00;
+            margin-bottom: 30px;
+            animation: neonGlow 1.5s ease-in-out infinite alternate;
+        }
+        .dice-container {
+            perspective: 1200px;
+            position: relative;
+        }
+        .dice {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #ffeb3b, #f44336);
+            border: 5px solid #ffffff;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px #000, 0 0 10px #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        .face:nth-child(1) { transform: rotateX(0deg) translateZ(100px); }
+        .face:nth-child(2) { transform: rotateX(90deg) translateZ(100px); }
+        .face:nth-child(3) { transform: rotateX(180deg) translateZ(100px); }
+        .face:nth-child(4) { transform: rotateX(270deg) translateZ(100px); }
+        .face:nth-child(5) { transform: rotateY(90deg) translateZ(100px); }
+        .face:nth-child(6) { transform: rotateY(-90deg) translateZ(100px); }
+        .controls {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: linear-gradient(45deg, #ff4444, #ffeb3b);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 68, 68, 0.6);
+            background: linear-gradient(45deg, #ffeb3b, #ff4444);
+        }
+        .rolling {
+            animation: epicRoll 1.5s ease-in-out;
+        }
+        @keyframes epicRoll {
+            0% { transform: rotateX(0deg) rotateY(0deg) scale(1); }
+            50% { transform: rotateX(1080deg) rotateY(1080deg) scale(1.3); }
+            100% { transform: rotateX(0deg) rotateY(0deg) scale(1); }
+        }
+        @keyframes neonGlow {
+            from { text-shadow: 0 0 5px #ffcc00, 0 0 10px #ff4444, 0 0 15px #ffcc00; }
+            to { text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff4444, 0 0 30px #ffcc00; }
+        }
+        .background-glow {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 68, 68, 0.2) 0%, transparent 70%);
+            animation: pulse 10s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow"></div>
+    <h1>Dado Epico</h1>
+    <div class="dice-container">
+        <div class="dice" id="dice">
+            <div class="face">1</div>
+            <div class="face">2</div>
+            <div class="face">3</div>
+            <div class="face">4</div>
+            <div class="face">5</div>
+            <div class="face">6</div>
+        </div>
+    </div>
+    <div class="controls">
+        <button onclick="rollDice()">Lancia Dado Epico</button>
+    </div>
+
+    <script>
+        function rollDice() {
+            const dice = document.getElementById('dice');
+            // Genera un numero casuale con seme basato sul tempo per maggiore casualità
+            const randomNumber = Math.floor(Math.random() * 6) + 1;
+            dice.classList.add('rolling');
+
+            const rotations = {
+                1: 'rotateX(0deg) rotateY(0deg)',
+                2: 'rotateX(-90deg) rotateY(0deg)',
+                3: 'rotateX(-180deg) rotateY(0deg)',
+                4: 'rotateX(-270deg) rotateY(0deg)',
+                5: 'rotateX(0deg) rotateY(-90deg)',
+                6: 'rotateX(0deg) rotateY(90deg)'
+            };
+
+            setTimeout(() => {
+                dice.style.transform = rotations[randomNumber];
+                dice.classList.remove('rolling');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
